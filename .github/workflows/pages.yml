@@ -1,0 +1,71 @@
+name: DevOps Status Page
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      # Faz o checkout do repositório para que o workflow tenha acesso aos arquivos.
+      - name: Baixar código
+        uses: actions/checkout@v6
+
+      # Configura o ambiente Node.js necessário para executar testes e build.
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # Executa os testes automatizados definidos com node:test.
+      - name: Executar testes
+        run: npm test
+
+      # Gera o artefato estático para publicação.
+      - name: Executar build
+        run: npm run build
+
+      # Confirma que a página principal foi criada corretamente.
+      - name: Verificar arquivo HTML de saída
+        run: test -f dist/index.html
+
+      # Em eventos diferentes de pull request, prepara o artefato do GitHub Pages.
+      - name: Configurar GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Enviar artefato para publicação
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      # Faz o deploy do artefato estático para o ambiente do GitHub Pages.
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

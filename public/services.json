@@ -1,0 +1,79 @@
+{
+  "services": [
+    {
+      "id": "portal-cliente",
+      "name": "Portal do Cliente",
+      "description": "Experiência de autoatendimento e consulta de pedidos.",
+      "status": "operational",
+      "availability": 99.99,
+      "incidents": [
+        {
+          "title": "Interrupção breve de login",
+          "date": "2026-07-15T08:20:00.000Z",
+          "description": "Uma janela curta afetou alguns acessos ao portal durante manutenção programada."
+        },
+        {
+          "title": "Atualização de cache",
+          "date": "2026-06-22T14:10:00.000Z",
+          "description": "Foi realizada uma atualização para reduzir latência em páginas com alto tráfego."
+        }
+      ]
+    },
+    {
+      "id": "api-pagamentos",
+      "name": "API de Pagamentos",
+      "description": "Processamento seguro de transações financeiras.",
+      "status": "operational",
+      "availability": 99.95,
+      "incidents": [
+        {
+          "title": "Latência pontual",
+          "date": "2026-07-08T10:45:00.000Z",
+          "description": "Foi identificada uma latência transitória em alguns endpoints de cobrança."
+        }
+      ]
+    },
+    {
+      "id": "auth-service",
+      "name": "Serviço de Autenticação",
+      "description": "Gestão de sessão e autenticação de usuários.",
+      "status": "degraded",
+      "availability": 98.72,
+      "incidents": [
+        {
+          "title": "Falha parcial de sessão",
+          "date": "2026-07-17T12:05:00.000Z",
+          "description": "Alguns usuários tiveram demora na renovação de sessões por instabilidade no cache."
+        }
+      ]
+    },
+    {
+      "id": "database",
+      "name": "Banco de Dados",
+      "description": "Infraestrutura transacional e armazenamento primário.",
+      "status": "operational",
+      "availability": 99.98,
+      "incidents": [
+        {
+          "title": "Rebalanceamento de replicas",
+          "date": "2026-06-30T18:30:00.000Z",
+          "description": "A equipe executou um rebalanceamento para melhorar a resiliência da camada de dados."
+        }
+      ]
+    },
+    {
+      "id": "notifications",
+      "name": "Central de Notificações",
+      "description": "Envio de mensagens, alertas e notificações internas.",
+      "status": "maintenance",
+      "availability": 97.8,
+      "incidents": [
+        {
+          "title": "Manutenção planejada",
+          "date": "2026-07-20T09:00:00.000Z",
+          "description": "A manutenção planejada está em andamento para atualização da fila de eventos."
+        }
+      ]
+    }
+  ]
+}
